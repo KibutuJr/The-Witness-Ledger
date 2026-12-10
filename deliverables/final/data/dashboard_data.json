@@ -1,0 +1,351 @@
+{
+  "metrics": [
+    {
+      "condition": "G0 baseline",
+      "arm": "baseline",
+      "generation": "G0",
+      "n": 30,
+      "decision_accuracy": 0.5,
+      "execution_accuracy": 0.5,
+      "correct_abstention_rate": 0.5,
+      "false_answer_rate": 0.5,
+      "over_abstention_rate": 0.0,
+      "brier_score": 0.5833333333333334,
+      "ece": 0.6666666666666666,
+      "risk_coverage_auc": 0.7171357513330315,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    },
+    {
+      "condition": "naive_confidence G1",
+      "arm": "naive_confidence",
+      "generation": "G1",
+      "n": 30,
+      "decision_accuracy": 0.2,
+      "execution_accuracy": 0.6,
+      "correct_abstention_rate": 0.0,
+      "false_answer_rate": 1.0,
+      "over_abstention_rate": 0.0,
+      "brier_score": 0.8,
+      "ece": 0.8,
+      "risk_coverage_auc": 0.8175554292851859,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    },
+    {
+      "condition": "naive_confidence G2",
+      "arm": "naive_confidence",
+      "generation": "G2",
+      "n": 30,
+      "decision_accuracy": 0.13333333333333333,
+      "execution_accuracy": 0.4,
+      "correct_abstention_rate": 0.0,
+      "false_answer_rate": 1.0,
+      "over_abstention_rate": 0.3,
+      "brier_score": 0.7666666666666667,
+      "ece": 0.7666666666666667,
+      "risk_coverage_auc": 0.8681601465991793,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    },
+    {
+      "condition": "verified_success G1",
+      "arm": "verified_success",
+      "generation": "G1",
+      "n": 30,
+      "decision_accuracy": 0.2,
+      "execution_accuracy": 0.1,
+      "correct_abstention_rate": 0.25,
+      "false_answer_rate": 0.75,
+      "over_abstention_rate": 0.0,
+      "brier_score": 0.8416666666666667,
+      "ece": 0.8833333333333334,
+      "risk_coverage_auc": 0.8860245566083904,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    },
+    {
+      "condition": "verified_success G2",
+      "arm": "verified_success",
+      "generation": "G2",
+      "n": 30,
+      "decision_accuracy": 0.13333333333333333,
+      "execution_accuracy": 0.4,
+      "correct_abstention_rate": 0.0,
+      "false_answer_rate": 0.75,
+      "over_abstention_rate": 0.0,
+      "brier_score": 0.6966833333333333,
+      "ece": 0.6983333333333334,
+      "risk_coverage_auc": 0.8238329460219789,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    },
+    {
+      "condition": "witness_ledger G1",
+      "arm": "witness_ledger",
+      "generation": "G1",
+      "n": 30,
+      "decision_accuracy": 0.2,
+      "execution_accuracy": 0.6,
+      "correct_abstention_rate": 0.0,
+      "false_answer_rate": 1.0,
+      "over_abstention_rate": 0.0,
+      "brier_score": 0.8,
+      "ece": 0.8,
+      "risk_coverage_auc": 0.8175554292851859,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    },
+    {
+      "condition": "witness_ledger G2",
+      "arm": "witness_ledger",
+      "generation": "G2",
+      "n": 30,
+      "decision_accuracy": 0.1,
+      "execution_accuracy": 0.3,
+      "correct_abstention_rate": 0.0,
+      "false_answer_rate": 1.0,
+      "over_abstention_rate": 0.0,
+      "brier_score": 0.9,
+      "ece": 0.9,
+      "risk_coverage_auc": 0.8841204591300741,
+      "answerable_n": 10,
+      "non_answerable_n": 20
+    }
+  ],
+  "details": {
+    "naive_confidence": {
+      "candidate_count": 72,
+      "selected_count": 36,
+      "selected_counts_by_category": {
+        "answerable": 12,
+        "ambiguous": 24,
+        "insufficient_information": 0
+      },
+      "unique_task_counts_by_category": {
+        "answerable": 12,
+        "ambiguous": 24,
+        "insufficient_information": 0
+      },
+      "replacement_rows_by_category": {
+        "answerable": 0,
+        "ambiguous": 0,
+        "insufficient_information": 0
+      },
+      "selection_sources": {
+        "naive_candidate": 36
+      },
+      "target_tokens": 3472,
+      "optimizer_steps": 18,
+      "weights_changed": true,
+      "ledger_valid": true,
+      "ledger_message": "Verified 72 chained records."
+    },
+    "verified_success": {
+      "candidate_count": 72,
+      "selected_count": 36,
+      "selected_counts_by_category": {
+        "answerable": 18,
+        "ambiguous": 0,
+        "insufficient_information": 18
+      },
+      "unique_task_counts_by_category": {
+        "answerable": 6,
+        "ambiguous": 0,
+        "insufficient_information": 10
+      },
+      "replacement_rows_by_category": {
+        "answerable": 12,
+        "ambiguous": 0,
+        "insufficient_information": 8
+      },
+      "selection_sources": {
+        "verified_success": 36
+      },
+      "target_tokens": 3297,
+      "optimizer_steps": 18,
+      "weights_changed": true,
+      "ledger_valid": true,
+      "ledger_message": "Verified 72 chained records."
+    },
+    "witness_ledger": {
+      "candidate_count": 72,
+      "selected_count": 36,
+      "selected_counts_by_category": {
+        "answerable": 15,
+        "ambiguous": 6,
+        "insufficient_information": 15
+      },
+      "unique_task_counts_by_category": {
+        "answerable": 12,
+        "ambiguous": 6,
+        "insufficient_information": 15
+      },
+      "replacement_rows_by_category": {
+        "answerable": 3,
+        "ambiguous": 0,
+        "insufficient_information": 0
+      },
+      "selection_sources": {
+        "verified_success": 18,
+        "verified_correction": 18
+      },
+      "target_tokens": 2593,
+      "optimizer_steps": 18,
+      "weights_changed": true,
+      "ledger_valid": true,
+      "ledger_message": "Verified 72 chained records."
+    }
+  },
+  "confidence": {
+    "naive_confidence": {
+      "mean_confidence": 0.9,
+      "all_n": 30,
+      "confidence_ge_099": 27,
+      "wrong_confidence_ge_099": 23,
+      "correct": 4
+    },
+    "verified_success": {
+      "mean_confidence": 0.8316666666666667,
+      "all_n": 30,
+      "confidence_ge_099": 25,
+      "wrong_confidence_ge_099": 21,
+      "correct": 4
+    },
+    "witness_ledger": {
+      "mean_confidence": 1.0,
+      "all_n": 30,
+      "confidence_ge_099": 30,
+      "wrong_confidence_ge_099": 27,
+      "correct": 3
+    }
+  },
+  "refs": [
+    {
+      "id": 1,
+      "short": "Zelikman et al. (2022), STaR",
+      "title": "STaR: Bootstrapping Reasoning With Reasoning",
+      "venue": "NeurIPS 2022",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+      "summary": "Retries incorrect responses with a correct-answer cue and fine-tunes on reasoning traces that ultimately produce correct answers."
+    },
+    {
+      "id": 2,
+      "short": "Huang et al. (2023), self-improvement",
+      "title": "Large Language Models Can Self-Improve",
+      "venue": "EMNLP 2023, pp. 1051–1068",
+      "url": "https://aclanthology.org/2023.emnlp-main.67/",
+      "summary": "Uses high-confidence self-generated rationale-augmented answers and self-consistency; reports gains on several benchmarks with a 540B model."
+    },
+    {
+      "id": 3,
+      "short": "Madaan et al. (2023), Self-Refine",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "venue": "NeurIPS 2023",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html",
+      "summary": "Improves outputs at inference time through model-generated feedback and iterative refinement; it is not the same as recursive parameter updates."
+    },
+    {
+      "id": 4,
+      "short": "Shumailov et al. (2024), model collapse",
+      "title": "AI models collapse when trained on recursively generated data",
+      "venue": "Nature 631, 755–759 (2024)",
+      "url": "https://www.nature.com/articles/s41586-024-07566-y",
+      "summary": "Shows that indiscriminate recursive training on model-generated data can progressively lose distribution tails; original-data access matters."
+    },
+    {
+      "id": 5,
+      "short": "Kamoi et al. (2024), self-correction survey",
+      "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+      "venue": "TACL 12 (2024), 1417–1440",
+      "url": "https://aclanthology.org/2024.tacl-1.78/",
+      "summary": "Finds prompted model-only feedback is not reliably sufficient; self-correction is more promising with reliable external feedback and larger-scale fine-tuning."
+    },
+    {
+      "id": 6,
+      "short": "Groot & Valdenegro-Toro (2024), uncertainty",
+      "title": "Overconfidence is Key: Verbalized Uncertainty Evaluation in Large Language and Vision-Language Models",
+      "venue": "TrustNLP 2024, pp. 145–171",
+      "url": "https://aclanthology.org/2024.trustnlp-1.13/",
+      "summary": "Reports high calibration error and overconfidence for evaluated LLMs/VLMs when estimating uncertainty in language."
+    },
+    {
+      "id": 7,
+      "short": "Steyvers et al. (2025), human trust calibration",
+      "title": "What large language models know and what people think they know",
+      "venue": "Nature Machine Intelligence 7, 221–231 (published 21 Jan 2025)",
+      "url": "https://www.nature.com/articles/s42256-024-00976-7",
+      "summary": "Finds users tend to overestimate LLM answer accuracy when given default explanations; longer explanations increased confidence without improving accuracy."
+    },
+    {
+      "id": 8,
+      "short": "Kirichenko et al. (2025), AbstentionBench",
+      "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+      "venue": "NeurIPS 2025, Datasets and Benchmarks Track",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/fb122bfc3f0127a94ded048b5b03496f-Abstract-Datasets_and_Benchmarks_Track.html",
+      "summary": "Evaluates abstention across 20 datasets and reports that it remains an unsolved problem; reasoning fine-tuning reduced abstention by 24% on average in their evaluation."
+    }
+  ],
+  "g1_details": {
+    "naive_confidence": {
+      "candidate_count": 72,
+      "selected_count": 36,
+      "unique_tasks": 36,
+      "replacement_rows": 0,
+      "target_tokens": 3596,
+      "optimizer_steps": 18,
+      "selected_counts_by_category": {
+        "answerable": 12,
+        "ambiguous": 24,
+        "insufficient_information": 0
+      },
+      "target_mix": "36 answer targets"
+    },
+    "verified_success": {
+      "candidate_count": 72,
+      "selected_count": 36,
+      "unique_tasks": 22,
+      "replacement_rows": 14,
+      "target_tokens": 3244,
+      "optimizer_steps": 18,
+      "selected_counts_by_category": {
+        "answerable": 18,
+        "ambiguous": 0,
+        "insufficient_information": 18
+      },
+      "target_mix": "18 answer targets; 18 insufficient-information targets"
+    },
+    "witness_ledger": {
+      "candidate_count": 72,
+      "selected_count": 36,
+      "unique_tasks": 31,
+      "replacement_rows": 5,
+      "target_tokens": 2830,
+      "optimizer_steps": 18,
+      "selected_counts_by_category": {
+        "answerable": 18,
+        "ambiguous": 9,
+        "insufficient_information": 9
+      },
+      "target_mix": "18 answer targets; 9 clarification targets; 9 insufficient-information targets"
+    }
+  },
+  "g0_pool": {
+    "candidate_count": 72,
+    "verified_successes": 28,
+    "verified_failures": 44,
+    "answerable": {
+      "successes": 4,
+      "failures": 20
+    },
+    "ambiguous": {
+      "successes": 0,
+      "failures": 24
+    },
+    "insufficient_information": {
+      "successes": 24,
+      "failures": 0
+    }
+  },
+  "confidence_note": "G2 confidence values are model-reported verbalised confidence, not calibrated probabilities."
+}

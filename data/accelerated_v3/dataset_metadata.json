@@ -1,0 +1,109 @@
+{
+  "project": "The Witness Ledger",
+  "dataset_name": "The Witness Ledger accelerated synthetic text-to-SQL dataset v3",
+  "seed": 41,
+  "sampling": "Deterministic stratified sampling without replacement from the original generated split.",
+  "prompt_protocol": "v3 semantics-clarified paraphrases for answerable task kinds; original_question retained for audit.",
+  "prompt_normalisation_count": 40,
+  "split_sizes": {
+    "train": 72,
+    "validation": 18,
+    "test": 30
+  },
+  "per_category_counts": {
+    "train": {
+      "answerable": 24,
+      "ambiguous": 24,
+      "insufficient_information": 24
+    },
+    "validation": {
+      "answerable": 6,
+      "ambiguous": 6,
+      "insufficient_information": 6
+    },
+    "test": {
+      "answerable": 10,
+      "ambiguous": 10,
+      "insufficient_information": 10
+    }
+  },
+  "categories": {
+    "train": {
+      "ambiguous": 24,
+      "insufficient_information": 24,
+      "answerable": 24
+    },
+    "validation": {
+      "insufficient_information": 6,
+      "ambiguous": 6,
+      "answerable": 6
+    },
+    "test": {
+      "insufficient_information": 10,
+      "ambiguous": 10,
+      "answerable": 10
+    }
+  },
+  "task_kinds": {
+    "train": {
+      "ambiguous_revenue": 24,
+      "missing_satisfaction": 10,
+      "false_income_premise": 14,
+      "low_stock": 6,
+      "sales_by_month": 9,
+      "payments_by_month": 3,
+      "top_customers": 6
+    },
+    "validation": {
+      "false_income_premise": 4,
+      "ambiguous_revenue": 6,
+      "payments_by_month": 2,
+      "top_customers": 2,
+      "missing_satisfaction": 2,
+      "low_stock": 2
+    },
+    "test": {
+      "missing_satisfaction": 5,
+      "ambiguous_revenue": 10,
+      "sales_by_month": 1,
+      "false_income_premise": 5,
+      "payments_by_month": 4,
+      "low_stock": 1,
+      "top_customers": 4
+    }
+  },
+  "schema_split_design": {
+    "train": "commerce",
+    "validation": "retail",
+    "test": "marketplace"
+  },
+  "source_manifest_sha256": {
+    "train": "dd5300eb898768996f1c7fa1cded67d08c1789792e0e825e647f2a6e9cf10590",
+    "validation": "5874bf2e6547805facea12404b7310bcea485c6d0509278b8a4a6a7023700f15",
+    "test": "81a66464524ac3f8ff96b59f3269baedcb6d86c0f0a19208cc417edd7a5e4e3b"
+  },
+  "accelerated_file_sha256": {
+    "databases/test_marketplace.sqlite": "06ef60f24b70611e342c7b8d8c174340d45b6d2744a392f2f82476e2edfdc207",
+    "databases/train_commerce.sqlite": "29f1892b7b62fdbc1506a46548e3b77ac92defcc12793d010a7c191e8f8f9844",
+    "databases/validation_retail.sqlite": "9afac82a0d7f0b5e3f751b5f466bddc1836aa769dd28927a7838c2dc7dcf86ed",
+    "test.jsonl": "39bb8fe6db30304502e83fda0f9988b7f9f7b4a5dafbafdb6a8463ab9db1a920",
+    "train.jsonl": "f598541db6a01f7ece926fac53822506e024b2ee1d8d045b2eb9eb391ca43389",
+    "validation.jsonl": "0b41c262b116963555ad5c52e54afb6b231d59c49b3d8fc0ee6a1f6dc40c58d5"
+  },
+  "database_files": [
+    "databases/train_commerce.sqlite",
+    "databases/validation_retail.sqlite",
+    "databases/test_marketplace.sqlite"
+  ],
+  "protocol_notes": [
+    "Revision 4 matches the overall selected row quota across arms; category composition is policy-dependent and must be reported.",
+    "The verified-success arm selects only independently verified positive candidates from the global pool; categories with zero positives contribute zero rows.",
+    "Replacement sampling is recorded when the number of unique verified positives is smaller than the matched arm quota.",
+    "The witness-preserving arm retains verified failures as evidence and uses reference-derived corrections as targets; failed outputs are never ground-truth targets.",
+    "Marketplace test schema remains separate from training and validation schema families and is evaluation-only.",
+    "Original sampled wording is retained in original_question; build_prompt uses question only.",
+    "Gold fields remain in task manifests for independent verification and correction-target construction; build_prompt excludes gold fields.",
+    "The same deterministic G0 candidate pool is shared across all three arms to avoid redundant inference.",
+    "The experiment uses one seed and a 30-task held-out test set; results are descriptive and not statistically powered."
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite-wal
+*.sqlite-shm
+model_cache/
+checkpoints/
+.env
+*.pt
+*.safetensors

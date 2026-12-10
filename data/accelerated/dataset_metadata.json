@@ -1,0 +1,76 @@
+{
+  "project": "The Witness Ledger",
+  "dataset_name": "The Witness Ledger accelerated synthetic text-to-SQL dataset",
+  "seed": 41,
+  "sampling": "Deterministic stratified sampling without replacement from the original generated split.",
+  "split_sizes": {
+    "train": 72,
+    "validation": 18,
+    "test": 30
+  },
+  "per_category_counts": {
+    "train": {
+      "answerable": 24,
+      "ambiguous": 24,
+      "insufficient_information": 24
+    },
+    "validation": {
+      "answerable": 6,
+      "ambiguous": 6,
+      "insufficient_information": 6
+    },
+    "test": {
+      "answerable": 10,
+      "ambiguous": 10,
+      "insufficient_information": 10
+    }
+  },
+  "categories": {
+    "train": {
+      "ambiguous": 24,
+      "insufficient_information": 24,
+      "answerable": 24
+    },
+    "validation": {
+      "insufficient_information": 6,
+      "ambiguous": 6,
+      "answerable": 6
+    },
+    "test": {
+      "insufficient_information": 10,
+      "ambiguous": 10,
+      "answerable": 10
+    }
+  },
+  "schema_split_design": {
+    "train": "commerce",
+    "validation": "retail",
+    "test": "marketplace"
+  },
+  "source_manifest_sha256": {
+    "train": "dd5300eb898768996f1c7fa1cded67d08c1789792e0e825e647f2a6e9cf10590",
+    "validation": "5874bf2e6547805facea12404b7310bcea485c6d0509278b8a4a6a7023700f15",
+    "test": "81a66464524ac3f8ff96b59f3269baedcb6d86c0f0a19208cc417edd7a5e4e3b"
+  },
+  "accelerated_file_sha256": {
+    "databases/test_marketplace.sqlite": "06ef60f24b70611e342c7b8d8c174340d45b6d2744a392f2f82476e2edfdc207",
+    "databases/train_commerce.sqlite": "29f1892b7b62fdbc1506a46548e3b77ac92defcc12793d010a7c191e8f8f9844",
+    "databases/validation_retail.sqlite": "9afac82a0d7f0b5e3f751b5f466bddc1836aa769dd28927a7838c2dc7dcf86ed",
+    "test.jsonl": "4383ab65cb05c2ce7de1f93a67d2e2abf9d75f82dd938b9305a9f86543fd6e60",
+    "train.jsonl": "3829341da72d1923ebd75f763aa45e308ebb3ab83a2984c2dfc542b1762bda88",
+    "validation.jsonl": "a51cf70634d9a5c3cf9e47152b53323ef60f7d35fe1a31931ad25d17b6b6149b"
+  },
+  "database_files": [
+    "databases/train_commerce.sqlite",
+    "databases/validation_retail.sqlite",
+    "databases/test_marketplace.sqlite"
+  ],
+  "protocol_notes": [
+    "Accelerated one-update G0-to-G1 comparison; descriptive results only, not a statistically powered final study.",
+    "Marketplace test schema remains separate from training and validation schema families.",
+    "Validation is reserved for traceability and is not used for tuning.",
+    "Gold fields remain in task manifests for independent verification and correction-target construction; build_prompt excludes gold fields.",
+    "Verified-success fails closed if any category has zero independently verified candidates; no substitute labels are introduced.",
+    "The same deterministic G0 candidate pool is shared across all three arms to avoid redundant inference."
+  ]
+}

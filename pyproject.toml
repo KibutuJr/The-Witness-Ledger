@@ -1,0 +1,10 @@
+[project]
+name = "witness-ledger-rsi"
+version = "0.1.0"
+description = "Provenance-aware recursive self-training evaluation harness"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

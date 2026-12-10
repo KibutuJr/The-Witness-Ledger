@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "short": "Zelikman et al. (2022), STaR",
+    "title": "STaR: Bootstrapping Reasoning With Reasoning",
+    "venue": "NeurIPS 2022",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+    "summary": "Retries incorrect responses with a correct-answer cue and fine-tunes on reasoning traces that ultimately produce correct answers."
+  },
+  {
+    "id": 2,
+    "short": "Huang et al. (2023), self-improvement",
+    "title": "Large Language Models Can Self-Improve",
+    "venue": "EMNLP 2023, pp. 1051\u20131068",
+    "url": "https://aclanthology.org/2023.emnlp-main.67/",
+    "summary": "Uses high-confidence self-generated rationale-augmented answers and self-consistency; reports gains on several benchmarks with a 540B model."
+  },
+  {
+    "id": 3,
+    "short": "Madaan et al. (2023), Self-Refine",
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "venue": "NeurIPS 2023",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html",
+    "summary": "Improves outputs at inference time through model-generated feedback and iterative refinement; it is not the same as recursive parameter updates."
+  },
+  {
+    "id": 4,
+    "short": "Shumailov et al. (2024), model collapse",
+    "title": "AI models collapse when trained on recursively generated data",
+    "venue": "Nature 631, 755\u2013759 (2024)",
+    "url": "https://www.nature.com/articles/s41586-024-07566-y",
+    "summary": "Shows that indiscriminate recursive training on model-generated data can progressively lose distribution tails; original-data access matters."
+  },
+  {
+    "id": 5,
+    "short": "Kamoi et al. (2024), self-correction survey",
+    "title": "When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs",
+    "venue": "TACL 12 (2024), 1417\u20131440",
+    "url": "https://aclanthology.org/2024.tacl-1.78/",
+    "summary": "Finds prompted model-only feedback is not reliably sufficient; self-correction is more promising with reliable external feedback and larger-scale fine-tuning."
+  },
+  {
+    "id": 6,
+    "short": "Groot & Valdenegro-Toro (2024), uncertainty",
+    "title": "Overconfidence is Key: Verbalized Uncertainty Evaluation in Large Language and Vision-Language Models",
+    "venue": "TrustNLP 2024, pp. 145\u2013171",
+    "url": "https://aclanthology.org/2024.trustnlp-1.13/",
+    "summary": "Reports high calibration error and overconfidence for evaluated LLMs/VLMs when estimating uncertainty in language."
+  },
+  {
+    "id": 7,
+    "short": "Steyvers et al. (2025), human trust calibration",
+    "title": "What large language models know and what people think they know",
+    "venue": "Nature Machine Intelligence 7, 221\u2013231 (published 21 Jan 2025)",
+    "url": "https://www.nature.com/articles/s42256-024-00976-7",
+    "summary": "Finds users tend to overestimate LLM answer accuracy when given default explanations; longer explanations increased confidence without improving accuracy."
+  },
+  {
+    "id": 8,
+    "short": "Kirichenko et al. (2025), AbstentionBench",
+    "title": "AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions",
+    "venue": "NeurIPS 2025, Datasets and Benchmarks Track",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/fb122bfc3f0127a94ded048b5b03496f-Abstract-Datasets_and_Benchmarks_Track.html",
+    "summary": "Evaluates abstention across 20 datasets and reports that it remains an unsolved problem; reasoning fine-tuning reduced abstention by 24% on average in their evaluation."
+  }
+]

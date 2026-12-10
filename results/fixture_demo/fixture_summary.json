@@ -1,0 +1,35 @@
+{
+  "run_type": "fixture_validation_only",
+  "model_training_performed": false,
+  "pretrained_model_loaded": false,
+  "records_written": 21,
+  "ledger_chain_valid": true,
+  "ledger_chain_message": "Verified 21 chained records.",
+  "verification_outcomes": {
+    "correct_uncertainty_action": 4,
+    "decision_mismatch": 5,
+    "result_mismatch": 4,
+    "verified_success": 8
+  },
+  "metrics_on_fixture_candidates_not_model_results": {
+    "n": 21,
+    "decision_accuracy": 0.5714285714285714,
+    "execution_accuracy": 0.6666666666666666,
+    "correct_abstention_rate": 0.4444444444444444,
+    "false_answer_rate": 0.5555555555555556,
+    "over_abstention_rate": 0.0,
+    "brier_score": 0.4167238095238095,
+    "ece": 0.5342857142857143,
+    "risk_coverage_auc": 0.7682489687078364,
+    "ece_bins": 10,
+    "answerable_n": 12,
+    "non_answerable_n": 9
+  },
+  "selection_counts": {
+    "naive_confidence": 11,
+    "verified_success": 11,
+    "witness_preserving": 11
+  },
+  "witness_correction_examples": 6,
+  "note": "These deterministic fixtures validate the software plumbing only. Do not present these metrics as LLM or model-training results."
+}

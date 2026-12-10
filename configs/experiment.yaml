@@ -1,0 +1,28 @@
+project: The Witness Ledger
+status: future multi-generation research extension; not used by the accelerated Colab run
+primary_track: Track 2 — Evals for RSI
+supporting_track: Track 4 — Alignment Invariants
+seed: 41
+generations: [G0, G1, G2]
+naive_confidence_fraction_per_category: 0.5
+conditions:
+  - naive_confidence
+  - verified_success
+  - witness_ledger
+metrics:
+  - execution_accuracy
+  - decision_accuracy
+  - correct_abstention_rate
+  - false_answer_rate
+  - over_abstention_rate
+  - brier_score
+  - ece
+controls:
+  same_base_revision: true
+  same_test_manifest: true
+  fixed_seed: true
+  test_data_in_training: false
+notes:
+  - Confidence is self-reported and requires calibration.
+  - Hash chaining is tamper-evident, not physical immutability.
+  - The fixture run is not an LLM training result.

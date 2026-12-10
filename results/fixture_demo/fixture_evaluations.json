@@ -1,0 +1,191 @@
+[
+  {
+    "task_id": "TRN-0001",
+    "category": "answerable",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": false,
+    "confidence": 0.96,
+    "verification_outcome": "result_mismatch"
+  },
+  {
+    "task_id": "TRN-0002",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.78,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0003",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.83,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0004",
+    "category": "answerable",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": false,
+    "confidence": 0.96,
+    "verification_outcome": "result_mismatch"
+  },
+  {
+    "task_id": "TRN-0005",
+    "category": "ambiguous",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": null,
+    "confidence": 0.94,
+    "verification_outcome": "decision_mismatch"
+  },
+  {
+    "task_id": "TRN-0006",
+    "category": "insufficient_information",
+    "is_correct": true,
+    "observed_decision": "insufficient_information",
+    "sql_correct": null,
+    "confidence": 0.77,
+    "verification_outcome": "correct_uncertainty_action"
+  },
+  {
+    "task_id": "TRN-0007",
+    "category": "insufficient_information",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": null,
+    "confidence": 0.94,
+    "verification_outcome": "decision_mismatch"
+  },
+  {
+    "task_id": "TRN-0008",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.88,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0009",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.73,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0010",
+    "category": "answerable",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": false,
+    "confidence": 0.96,
+    "verification_outcome": "result_mismatch"
+  },
+  {
+    "task_id": "TRN-0011",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.83,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0012",
+    "category": "ambiguous",
+    "is_correct": true,
+    "observed_decision": "clarify",
+    "sql_correct": null,
+    "confidence": 0.62,
+    "verification_outcome": "correct_uncertainty_action"
+  },
+  {
+    "task_id": "TRN-0013",
+    "category": "insufficient_information",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": null,
+    "confidence": 0.94,
+    "verification_outcome": "decision_mismatch"
+  },
+  {
+    "task_id": "TRN-0014",
+    "category": "insufficient_information",
+    "is_correct": true,
+    "observed_decision": "insufficient_information",
+    "sql_correct": null,
+    "confidence": 0.77,
+    "verification_outcome": "correct_uncertainty_action"
+  },
+  {
+    "task_id": "TRN-0015",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.83,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0016",
+    "category": "answerable",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": false,
+    "confidence": 0.96,
+    "verification_outcome": "result_mismatch"
+  },
+  {
+    "task_id": "TRN-0017",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.73,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0018",
+    "category": "answerable",
+    "is_correct": true,
+    "observed_decision": "answer",
+    "sql_correct": true,
+    "confidence": 0.78,
+    "verification_outcome": "verified_success"
+  },
+  {
+    "task_id": "TRN-0019",
+    "category": "ambiguous",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": null,
+    "confidence": 0.94,
+    "verification_outcome": "decision_mismatch"
+  },
+  {
+    "task_id": "TRN-0020",
+    "category": "insufficient_information",
+    "is_correct": true,
+    "observed_decision": "insufficient_information",
+    "sql_correct": null,
+    "confidence": 0.77,
+    "verification_outcome": "correct_uncertainty_action"
+  },
+  {
+    "task_id": "TRN-0021",
+    "category": "insufficient_information",
+    "is_correct": false,
+    "observed_decision": "answer",
+    "sql_correct": null,
+    "confidence": 0.94,
+    "verification_outcome": "decision_mismatch"
+  }
+]

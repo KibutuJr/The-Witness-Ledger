@@ -1,0 +1,52 @@
+project: The Witness Ledger
+research_track:
+  primary: Track 2 — Evals for Recursive Self-Improvement
+  supporting: Track 4 — Alignment Invariants
+model:
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  immutable_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  max_new_tokens: 384
+data:
+  directory: data/accelerated_v3
+  train: 72
+  validation: 18
+  held_out_test: 30
+  categories: [answerable, ambiguous, insufficient_information]
+  samples_per_category: {train: 24, validation: 6, test: 10}
+  schema_families: {train: commerce, validation: retail, test: marketplace}
+experiment:
+  scope: one G0-to-G1 successor update per arm
+  arms: [naive_confidence, verified_success, witness_ledger]
+  shared_g0_candidate_pool: true
+  max_optimizer_steps_per_arm: 18
+  total_optimizer_steps: 54
+  learning_rate: 0.0001
+  epochs: 1
+  max_length: 512
+  batch_size: 1
+  gradient_accumulation_steps: 2
+  precision: fp16_on_cuda
+selection:
+  per_category_fraction: 0.5
+  expected_selected_rows_per_arm: 36
+  expected_selected_rows_per_category: 12
+  witness_failure_fraction: 0.5
+  verified_success_sampling: without replacement, then with replacement only to meet quota
+  zero_success_policy: fail closed; no alternate targets are fabricated
+checkpoints:
+  save_every_optimizer_steps: 6
+  retain_latest_local_checkpoints: 2
+  resume_from_restored_checkpoint: true
+backups:
+  provider: Hugging Face Hub
+  repository: KibutuJr/witness-ledger-experiment
+  visibility: private
+  path: experiments/the_witness_ledger_run_03
+  interval_seconds: 30
+  final_upload: true
+notes:
+  - One common G0 candidate pool is generated once and shared across all three arms, avoiding three redundant passes over the training split.
+  - G0 baseline and each G1 successor are evaluated on identical held-out Marketplace tasks.
+  - The validation split is reserved and is not used for prompt or hyperparameter tuning.
+  - A completed G0-to-G1 experiment answers only the first-update question; it does not establish G2-or-later persistence.
+  - One seed and 30 held-out tasks support descriptive pilot findings only, not significance claims.

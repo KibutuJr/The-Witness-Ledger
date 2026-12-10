@@ -1,0 +1,32 @@
+project: The Witness Ledger
+model:
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  immutable_revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  max_new_tokens: 384
+data:
+  directory: data/accelerated_v3
+  train: 72
+  validation: 18
+  held_out_test: 30
+  per_category: {train: 24, validation: 6, test: 10}
+experiment:
+  scope: G0 baseline plus one G1 successor per arm
+  arms: [naive_confidence, verified_success, witness_ledger]
+  max_optimizer_steps_per_arm: 18
+  total_optimizer_steps: 54
+  learning_rate: 0.0001
+  max_length: 512
+  batch_size: 1
+  gradient_accumulation_steps: 2
+  precision: fp16_on_cuda
+selection:
+  fraction_of_shared_g0_pool: 0.5
+  matched_total_rows_per_arm: 36
+  witness_failure_fraction: 0.5
+  verified_success_policy: global positive pool only; balanced across represented categories; replacement only after unique positives are exhausted
+  zero_success_category_policy: no rows are fabricated; record category composition and report per-category evaluation
+backups:
+  repo_id: KibutuJr/witness-ledger-experiment
+  path: experiments/the_witness_ledger_run_04
+  interval_seconds: 30
+  final_upload: true

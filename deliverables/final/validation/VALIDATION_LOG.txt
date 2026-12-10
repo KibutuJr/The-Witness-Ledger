@@ -1,0 +1,47 @@
+THE WITNESS LEDGER — FINAL VALIDATION LOG
+Date: 2026-12-10
+
+SOURCE
+Uploaded evidence archive: The_Witness_Ledger_G0_G1_G2_Validated_Results.zip
+SHA-256: 1e0599dcf52be38a1f7988bae9c4e65c6208440692d8de8e813d42f326d80029
+
+CHECKS PERFORMED
+1. Reconstructed the project source from the saved complete project base, Revision 3 patch, Revision 4 protocol patch, and G2 continuation patch.
+2. Rebuilt accelerated_v3 deterministically from the included generated source data using seed 41.
+3. Updated the dataset validator to accept an explicit `--data-dir` and default to the final v3 dataset, then ran `scripts/validate_accelerated_dataset.py --data-dir data/accelerated_v3`: PASSED (72 train, 18 validation, 30 Marketplace test; 24/6/10 per category; unique split IDs; read-only DB open checks and file-hash checks).
+4. Ran scripts/validate_g2_continuation.py against validated_run_04 and g2_continuation_01: PASSED. The validator independently revalidated G0/G1 and checked the G2 config, model revision, CUDA environment, data split IDs, 72-record G2 hash chains, G1 record/adapter lineage, selected target hashes and provenance, adapter changes and hashes, 18 optimizer steps, exact held-out test IDs, raw metric recomputation, and all seven comparison conditions.
+5. Ran pytest -q: PASSED (24 tests).
+6. Ran the new portable `scripts/validate_final_bundle.py`: dataset validation, 24 tests and independent G0/G1/G2 validation all passed; the original archived G2 `run_config.json` was restored byte-for-byte after temporary path normalisation.
+
+PATH AND SCOPE-METADATA NOTES
+The downloaded Colab run_config.json records the original absolute Colab parent path. For this local independent revalidation only, the portable validator temporarily rewrites parent_run_dir to the reconstructed local results/validated_run_04 path and restores the original run_config.json byte-for-byte.
+
+The saved G1 run configuration records seed 41; the G2 continuation run configuration records seed 42. There is one run per arm at each update stage and no independent multi-seed replication. The G2 code-generated comparison summaries originally used the imprecise shorthand "one seed". Only the non-metric scope strings in run_summary.json and g0_g1_g2_comparison.json, plus the generated comparison Markdown wording, were corrected to reflect the two recorded stage seeds. Raw candidate/evaluation rows, metric values, ledgers, adapters, checkpoints, data splits, source snapshots and the original uploaded archive remain preserved.
+
+Path normalisation does not change model weights, outputs, data IDs, ledger records or metrics. Scope-label correction does not change any experiment measurement.
+
+RESULT COUNTS
+- Three G2 arms completed; 18/18 optimizer steps per arm.
+- 72 G2 candidates per arm; 216 total.
+- 36 selected rows per arm; 108 total.
+- 90 held-out G2 evaluation rows (30 per arm).
+- Three G2 hash chains validated, 72 records each.
+- 24 automated software tests passed.
+
+INTERPRETATION LIMIT
+Validation confirms artifact integrity, provenance and execution completeness. It does not imply statistical significance, generalisation beyond the tested synthetic text-to-SQL task, or improved model reliability.
+
+FINAL PRESENTATION CHECKS
+7. Rendered the editable Word report to page images: exactly two A4 pages; both pages were visually inspected with no clipping, overlap or broken tables.
+8. Exported the matching PDF, confirmed exactly two A4 pages, rendered both PDF pages to images, and visually inspected them.
+9. Parsed the self-contained dashboard HTML; checked JavaScript syntax with Node; confirmed 11 content sections, no duplicate element IDs and no external script/style/image dependencies. The interface uses a black, white and grey palette.
+10. Re-ran the portable final validation wrapper after the report and scope-label updates: dataset validation passed, 24/24 software tests passed, and the independent G0/G1/G2 validator passed. The original archived G2 run configuration was restored byte-for-byte.
+
+PRESENTATION DASHBOARD UPDATE — 2026-12-10
+11. Rebuilt the presentation dashboard with interactive G0/G1/G2 metric trajectories, training-arm and generation selectors, filtered/sortable results table, selection-composition comparison, provenance and limitations sections, literature links, presentation mode, and CSV/JSON export controls.
+12. Checked the dashboard's seven embedded condition records against `generation_metrics.csv` and `generation_metrics.json`; all reported metric values matched.
+13. Parsed the dashboard HTML and confirmed 33 unique element IDs, no duplicate IDs, and no external script or stylesheet dependencies. JavaScript syntax check passed with Node.
+14. Exercised the page in headless Chromium at desktop and mobile viewport sizes. Metric selection, arm filtering, generation snapshot, table filtering, training-composition switching, presentation mode, CSV export and JSON export all passed; no browser JavaScript errors were reported. The mobile document width matched the 390-pixel viewport, with no page-level horizontal overflow.
+15. Re-ran `python scripts/validate_presentation_bundle.py`: passed. Re-ran `pytest -q`: 24 tests passed.
+
+These update checks validate the presentation dashboard and packaged source test suite. They do not rerun model training or independently validate missing raw checkpoint/ledger files in this reconstructed distribution; see the project-root `PACKAGE_SCOPE.md`.

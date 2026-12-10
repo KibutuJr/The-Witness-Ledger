@@ -1,0 +1,31 @@
+{
+  "seed": 41,
+  "split_sizes": {
+    "train": 21,
+    "validation": 7,
+    "test": 14
+  },
+  "categories": {
+    "train": {
+      "ambiguous": 3,
+      "answerable": 12,
+      "insufficient_information": 6
+    },
+    "validation": {
+      "ambiguous": 1,
+      "answerable": 4,
+      "insufficient_information": 2
+    },
+    "test": {
+      "ambiguous": 2,
+      "answerable": 8,
+      "insufficient_information": 4
+    }
+  },
+  "schema_split_design": {
+    "train": "commerce",
+    "validation": "retail",
+    "test": "marketplace"
+  },
+  "warning": "Answer keys are included in manifests for the experiment runner; never expose them in model prompts or training inputs except as correction targets after independent verification."
+}
