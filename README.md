@@ -6,7 +6,9 @@
 **Primary track:** Track 2 — Evals for Recursive Self-Improvement  
 **Supporting track:** Track 4 — Alignment Invariants  
 **Researcher:** Fredrick Kibutu  
-**Research status:** G0, G1 and G2 completed; independent G2 validation passed.
+**Role:** Data Engineer | Founder & Partner, Codegner Dev | MScFE Candidate  
+**Research status:** G0, G1 and G2 completed; independent G2 validation passed.  
+**Profiles:** [LinkedIn](https://linkedin.com/in/fred-kibutu/) · [Portfolio](https://kibutujr.vercel.app/) · [GitHub](https://github.com/KibutuJr)
 
 > A model successor should inherit not only useful outputs, but also verifiable evidence of its predecessor's failures and how those failures were corrected.
 
@@ -14,9 +16,10 @@
 
 ## Explore the project
 
-- [Interactive findings dashboard](https://the-witness-ledger.vercel.app/)
+- [Interactive findings dashboard](https://the-witness-ledger.vercel.app/)  
+- [Researcher — LinkedIn](https://linkedin.com/in/fred-kibutu/) · [Portfolio](https://kibutujr.vercel.app/) · [GitHub profile](https://github.com/KibutuJr) 
+
 - [Final two-page research report (PDF)](deliverables/final/report/The_Witness_Ledger_Two_Page_Research_Report.pdf)
-- [Editable two-page research report (DOCX)](deliverables/final/report/The_Witness_Ledger_Two_Page_Research_Report.docx)
 - [Detailed findings and research roadmap](deliverables/final/research/FINAL_RESEARCH_FINDINGS_AND_ROADMAP.md)
 - [Final validation log](deliverables/final/validation/VALIDATION_LOG.txt)
 - [G0/G1/G2 comparison (Markdown)](results/g2_continuation_01/g0_g1_g2_comparison.md)
@@ -93,6 +96,35 @@ The project does **not** claim to have established an alignment invariant. The o
 ### Work completed for the hackathon
 
 The project builds on an earlier research prototype. The work reported for the hackathon includes the completed G0-to-G2 model comparison, the three G1 and three G2 adapter lineages, independent validation of the final run, analysis of the negative and mixed results, the final two-page research report, and the interactive findings dashboard. Earlier prototype and execution materials are retained in the archive for provenance and are labelled as historical where appropriate.
+
+### Research and system development journey
+
+The project is a connected research and engineering workflow, not only a model-training comparison:
+
+1. **Problem formulation.** Define the risk that a successor may inherit a predecessor's generated answer without inheriting the evidence that the answer failed. Keep this recursive-training question distinct from broader claims about hallucination or conversational sycophancy.
+2. **Research design.** Define the research question, three training policies, answerable/ambiguous/insufficient-information taxonomy, held-out evaluation protocol and metrics for decision quality, SQL execution, abstention, false answers and calibration.
+3. **Evidence architecture.** Separate the original model response, verifier outcome, failure classification and supervised correction target. Link records to parent and successor model lineage.
+4. **Ledger and verifier implementation.** Implement canonical JSON evidence records and SHA-256 hash chaining. Build a read-only SQLite verifier that executes candidate `SELECT`/`WITH` queries and compares results with reference queries. For non-answerable categories, the current verifier checks required response-field presence; semantic grading remains future work.
+5. **Dataset and training pipeline.** Prepare synthetic text-to-SQL training, validation and held-out splits; implement candidate generation, selection, correction-target provenance, LoRA adapter updates and evaluation exports.
+6. **Recursive evaluation.** Run the common G0 baseline, three G1 successor arms and three corresponding G2 continuation arms. Each G2 arm starts from its own G1 adapter.
+7. **Independent validation and communication.** Validate task separation, adapter changes, lineage, correction provenance, hash chains, run completion and output consistency. Package the evidence, report the findings and expose the comparisons through the dashboard.
+
+The project builds on an earlier prototype. The hackathon-period work reported here is the completed G0→G2 comparison, independent validation, analysis of negative and mixed findings, and the dashboard. This distinction does not imply that every research-design or prototype component was first created during the hackathon.
+
+### Dashboard walkthrough
+
+The dashboard is designed to be explored in this order:
+
+- **Overview:** research question, training policies and headline comparison.
+- **Experiment design:** model, task categories, training/evaluation schedule and the evidence path from generation through verification and update.
+- **Results explorer:** decision accuracy by generation and condition-level comparisons. Interpret every metric using its denominator; SQL execution is based on the 10 answerable tasks, not all 30.
+- **Calibration and confidence:** model-reported confidence alongside Brier score and expected calibration error.
+- **Training composition matters:** unique-task exposure, replacement sampling and target-token differences that limit causal interpretation.
+- **Failure evidence and provenance:** the fields preserved for each failure and the distinction between integrity checking and physical immutability.
+- **Claim boundary:** what the experiment supports, what it does not establish, and the next research steps.
+
+The dashboard is a presentation layer over archived experiment evidence. It is not a substitute for the raw run records, verifier implementation or validation scripts.
+
 
 ## Experimental design
 
@@ -510,9 +542,19 @@ The finding is not that failure provenance is useless. It is that provenance alo
 
 **A record of failure is not, by itself, learning from failure.**
 
+## Researcher
+
+**Fredrick Kibutu** is a Data Engineer and Founder & Partner at Codegner Dev, and an MScFE Candidate. This project combines research design, data engineering, model evaluation, provenance tracking and reproducible technical communication.
+
+- LinkedIn: https://linkedin.com/in/fred-kibutu/
+- Portfolio: https://kibutujr.vercel.app/
+- GitHub: https://github.com/KibutuJr
+- Project repository: https://github.com/KibutuJr/witness-ledger-experiment
+
 ## License and model attribution
 
 The project source code and accompanying materials are released under the MIT License in this repository. The Qwen base model is separately identified by its model repository and immutable revision; users must review and comply with the base model's own license and usage conditions when downloading or using it. The model weights are not relicensed by this project.
 
+---
 
 For detailed methods, raw run evidence and final interpretations, see the files under `docs/`, `results/` and `deliverables/final/`. For a navigable overview of the findings, visit the [live research dashboard](https://the-witness-ledger.vercel.app/).
