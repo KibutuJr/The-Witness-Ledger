@@ -1,6 +1,15 @@
+
 # The Witness Ledger
 
 ### Testing failure provenance in recursive self-training
+
+**Don't you find it frustrating when an AI gives you incorrect information—and then seems just as confident the next time it makes the same mistake?** Now imagine its successor learning from that mistake without ever knowing it was wrong.
+
+What if the next generation could inherit not only useful outputs, but also verifiable evidence of failures and how they were corrected?
+
+The Witness Ledger investigates this problem in recursive AI self-improvement. It compares three training approaches across successive model generations to test whether preserving verified failure evidence and pairing it with reference-derived corrections can improve successor reliability.
+
+The results are deliberately presented as they are: although the ledger preserved traceable evidence, it did not improve measured reliability in this experiment.
 
 **Brazil Alignment Hackathon 2026**  
 **Primary track:** Track 2 — Evals for Recursive Self-Improvement  
@@ -16,9 +25,8 @@
 
 ## Explore the project
 
-- [Interactive findings dashboard](https://the-witness-ledger.vercel.app/)  
-- [Researcher — LinkedIn](https://linkedin.com/in/fred-kibutu/) · [Portfolio](https://kibutujr.vercel.app/) · [GitHub profile](https://github.com/KibutuJr) 
-
+- [Interactive findings dashboard](https://the-witness-ledger.vercel.app/)
+- [Researcher — LinkedIn](https://linkedin.com/in/fred-kibutu/) · [Portfolio](https://kibutujr.vercel.app/) · [GitHub profile](https://github.com/KibutuJr)
 - [Final two-page research report (PDF)](deliverables/final/report/The_Witness_Ledger_Two_Page_Research_Report.pdf)
 - [Detailed findings and research roadmap](deliverables/final/research/FINAL_RESEARCH_FINDINGS_AND_ROADMAP.md)
 - [Final validation log](deliverables/final/validation/VALIDATION_LOG.txt)
@@ -124,7 +132,6 @@ The dashboard is designed to be explored in this order:
 - **Claim boundary:** what the experiment supports, what it does not establish, and the next research steps.
 
 The dashboard is a presentation layer over archived experiment evidence. It is not a substitute for the raw run records, verifier implementation or validation scripts.
-
 
 ## Experimental design
 
